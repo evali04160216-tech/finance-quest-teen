@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<title>FINANCE QUEST · TEEN EDITION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   FINANCE QUEST · TEEN EDITION
+   設計概念：賽博青年 / 霓虹黑金 / 玻璃擬態
+   ========================================================== */
+:root{
+  /* 色彩系統 */
+  --bg-0: #06060a;
+  --bg-1: #0d0d14;
+  --bg-2: #14141f;
+  --bg-3: #1c1c2b;
+  --line: rgba(255,255,255,0.08);
+  --line-strong: rgba(255,255,255,0.15);
+
+  --text-0: #ffffff;
+  --text-1: #d4d4e0;
+  --text-2: #8a8aa0;
+  --text-3: #5a5a70;
+
+  /* 霓虹強調色 */
+  --neon-1: #c9ff3a;        /* 主色 螢光黃綠 */
+  --neon-2: #ff2e7e;        /* 副色 霓虹粉 */
+  --neon-3: #00d4ff;        /* 點綴 電光藍 */
+  --gold:   #f5c542;        /* 金 */
+  --danger: #ff4040;
+  --success:#00ff9d;
+
+  /* 漸變 */
+  --grad-hero: linear-gradient(135deg, #ff2e7e 0%, #c9ff3a 50%, #00d4ff 100%);
+  --grad-card: linear-gradient(135deg, rgba(255,46,126,0.08) 0%, rgba(0,212,255,0.06) 100%);
+
+  /* 陰影 */
+  --glow-neon-1: 0 0 24px rgba(201,255,58,0.35);
+  --glow-neon-2: 0 0 24px rgba(255,46,126,0.4);
+  --glow-neon-3: 0 0 24px rgba(0,212,255,0.35);
+
+  /* 字體 */
+  --font-display: 'Bebas Neue', 'Noto Sans TC', sans-serif;
+  --font-body:    'Noto Sans TC', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html, body{
+  background: var(--bg-0);
+  color: var(--text-0);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 背景動態粒子 */
+body::before{
+  content:'';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(255,46,126,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 100%, rgba(0,212,255,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(201,255,58,0.06) 0%, transparent 70%);
+  z-index: -2;
+  pointer-events: none;
+}
+body::after{
+  content:'';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 32px 32px;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+/* ==========================================================
+   APP 容器
+   ========================================================== */
+#app{
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ==========================================================
+   登入畫面
+   ========================================================== */
+.login-screen{
+  position: fixed;
+  inset: 0;
+  background: var(--bg-0);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  overflow: hidden;
+}
+.login-screen.hidden{ display: none; }
+
+.login-bg-photo{
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.18;
+  filter: contrast(1.1) saturate(1.2);
+}
+.login-bg-photo::after{
+  content:'';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6,6,10,0.4) 0%, rgba(6,6,10,0.85) 60%, var(--bg-0) 100%);
+}
+
+.login-content{
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 360px;
+}
+
+.login-brand{
+  text-align: center;
+  margin-bottom: 40px;
+}
+.login-brand .badge{
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--neon-1);
+  border: 1px solid var(--neon-1);
+  padding: 4px 12px;
+  margin-bottom: 16px;
+  text-shadow: var(--glow-neon-1);
+}
+.login-brand h1{
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  background: var(--grad-hero);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
+}
+.login-brand .subtitle{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: var(--text-2);
+  text-transform: uppercase;
+}
+
+.login-prompt{
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-2);
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+
+.pin-display{
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+.pin-dot{
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+.pin-dot.filled{
+  background: var(--neon-1);
+  border-color: var(--neon-1);
+  box-shadow: var(--glow-neon-1);
+}
+.pin-dot.error{
+  background: var(--danger);
+  border-color: var(--danger);
+  animation: shake 0.4s;
+}
+@keyframes shake{
+  0%,100%{ transform: translateX(0); }
+  25%{ transform: translateX(-6px); }
+  75%{ transform: translateX(6px); }
+}
+
+.pin-pad{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.pin-key{
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(10px);
+  color: var(--text-0);
+  font-family: var(--font-display);
+  font-size: 28px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.pin-key:active{
+  background: var(--neon-1);
+  color: var(--bg-0);
+  transform: scale(0.94);
+  box-shadow: var(--glow-neon-1);
+}
+.pin-key.action{
+  font-size: 12px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+}
+.pin-key.action:active{
+  background: var(--bg-2);
+  color: var(--text-0);
+  box-shadow: none;
+}
+
+.login-hint{
+  margin-top: 24px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--text-3);
+}
+.login-hint b{ color: var(--neon-1); font-weight: 700; }
+
+/* ==========================================================
+   主介面 Header
+   ========================================================== */
+header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(180deg, rgba(6,6,10,0.95) 0%, rgba(6,6,10,0.85) 100%);
+  backdrop-filter: blur(20px) saturate(1.5);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 20px;
+}
+.header-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.user-block{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.avatar{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-3);
+  background-size: cover;
+  background-position: center;
+  border: 1.5px solid var(--neon-1);
+  box-shadow: var(--glow-neon-1);
+  flex-shrink: 0;
+}
+.user-info .name{
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.user-info .level{
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--neon-1);
+  letter-spacing: 0.15em;
+  margin-top: 2px;
+}
+.header-actions{
+  display: flex;
+  gap: 8px;
+}
+.icon-btn{
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,0.03);
+  color: var(--text-1);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.15s;
+}
+.icon-btn:active{ transform: scale(0.92); background: var(--bg-2); }
+
+/* XP Bar */
+.xp-bar{
+  margin-top: 10px;
+  height: 4px;
+  background: var(--bg-2);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+.xp-fill{
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-1), var(--neon-3));
+  width: 0%;
+  transition: width 0.6s cubic-bezier(.2,.9,.3,1);
+  box-shadow: var(--glow-neon-1);
+}
+.xp-meta{
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-2);
+  margin-top: 4px;
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================================
+   主內容
+   ========================================================== */
+main{
+  padding: 20px 16px 100px;
+}
+
+.page{ display: none; }
+.page.active{ display: block; animation: fadeUp 0.3s ease-out; }
+@keyframes fadeUp{
+  from{ opacity:0; transform: translateY(8px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+/* Section 標題 */
+.section-title{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 24px 4px 12px;
+}
+.section-title h2{
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.05em;
+}
+.section-title .meta{
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-2);
+  letter-spacing: 0.15em;
+}
+
+/* ==========================================================
+   Hero 卡（總覽頁）
+   ========================================================== */
+.hero-card{
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 24px 20px;
+  border: 1px solid var(--line-strong);
+  background:
+    linear-gradient(135deg, rgba(255,46,126,0.12) 0%, rgba(0,212,255,0.08) 100%),
+    var(--bg-1);
+}
+.hero-card::before{
+  content:'';
+  position: absolute;
+  top: 0; right: 0;
+  width: 200px;
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.35;
+  mask-image: radial-gradient(ellipse at top right, black 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-card .label{
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--neon-1);
+  margin-bottom: 6px;
+}
+.hero-card .balance{
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+.hero-card .balance .currency{
+  font-size: 22px;
+  color: var(--text-2);
+  margin-right: 4px;
+}
+.hero-card .balance.positive{ color: var(--neon-1); text-shadow: var(--glow-neon-1); }
+.hero-card .balance.negative{ color: var(--neon-2); text-shadow: var(--glow-neon-2); }
+.hero-card .delta{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-1);
+  letter-spacing: 0.1em;
+}
+
+.hero-stats{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin-top: 20px;
+  background: var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.hero-stat{
+  background: rgba(0,0,0,0.3);
+  padding: 12px;
+}
+.hero-stat .k{
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-2);
+  letter-spacing: 0.2em;
+  margin-bottom: 4px;
+}
+.hero-stat .v{
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+.hero-stat .v.income{ color: var(--neon-1); }
+.hero-stat .v.expense{ color: var(--neon-2); }
+
+/* ==========================================================
+   分類圓環 + 列表
+   ========================================================== */
+.donut-wrap{
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+}
+.donut{
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+  position: relative;
+}
+.donut svg{ transform: rotate(-90deg); }
+.donut-center{
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.donut-center .top{
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-2);
+  letter-spacing: 0.2em;
+}
+.donut-center .mid{
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1;
+  margin-top: 2px;
+}
+.donut-legend{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+.legend-item{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.legend-dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.legend-name{
+  flex: 1;
+  color: var(--text-1);
+}
+.legend-value{
+  font-family: var(--font-mono);
+  color: var(--text-0);
+  font-size: 11px;
+}
+.donut-empty{
+  text-align: center;
+  width: 100%;
+  font-size: 12px;
+  color: var(--text-2);
+  padding: 24px 0;
+}
+
+/* ==========================================================
+   每日任務
+   ========================================================== */
+.quest-list{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.quest-card{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: all 0.2s;
+}
+.quest-card.done{
+  border-color: rgba(201,255,58,0.3);
+  background: linear-gradient(90deg, rgba(201,255,58,0.06), transparent);
+}
+.quest-icon{
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--bg-3);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.quest-card.done .quest-icon{
+  background: var(--neon-1);
+  color: var(--bg-0);
+  box-shadow: var(--glow-neon-1);
+}
+.quest-body{ flex: 1; min-width: 0; }
+.quest-title{ font-size: 13px; font-weight: 600; }
+.quest-card.done .quest-title{ text-decoration: line-through; color: var(--text-2); }
+.quest-desc{
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-2);
+  margin-top: 3px;
+  letter-spacing: 0.05em;
+}
+.quest-xp{
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--neon-1);
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================================
+   最近紀錄
+   ========================================================== */
+.record-list{
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.record-row{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-1);
+}
+.record-row .cat-icon{
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--bg-3);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.record-info{ flex: 1; min-width: 0; }
+.record-info .desc{
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.record-info .meta{
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-2);
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+}
+.record-amount{
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+.record-amount.income{ color: var(--neon-1); }
+.record-amount.expense{ color: var(--neon-2); }
+
+.empty-state{
+  text-align: center;
+  padding: 32px 16px;
+  background: var(--bg-1);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  font-size: 12px;
+  color: var(--text-2);
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================
+   記帳頁
+   ========================================================== */
+.type-toggle{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+.type-btn{
+  padding: 12px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-2);
+  border: none;
+  transition: all 0.2s;
+}
+.type-btn.active.expense{
+  background: rgba(255,46,126,0.15);
+  color: var(--neon-2);
+  text-shadow: var(--glow-neon-2);
+}
+.type-btn.active.income{
+  background: rgba(201,255,58,0.12);
+  color: var(--neon-1);
+  text-shadow: var(--glow-neon-1);
+}
+
+.amount-display{
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px 20px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.amount-label{
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+.amount-value{
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 1;
+}
+.amount-value .currency{
+  font-size: 24px;
+  color: var(--text-2);
+}
+.amount-value.expense{ color: var(--neon-2); }
+.amount-value.income{ color: var(--neon-1); }
+
+.field{
+  margin-bottom: 14px;
+}
+.field-label{
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+.field input[type="text"],
+.field input[type="date"],
+.field select{
+  width: 100%;
+  padding: 13px 14px;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text-0);
+  font-size: 14px;
+  font-family: var(--font-body);
+}
+.field input:focus,
+.field select:focus{
+  outline: none;
+  border-color: var(--neon-1);
+  box-shadow: 0 0 0 3px rgba(201,255,58,0.1);
+}
+
+.cat-grid{
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.cat-btn{
+  aspect-ratio: 1;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  padding: 4px;
+  transition: all 0.15s;
+}
+.cat-btn .ico{ font-size: 18px; }
+.cat-btn .nm{
+  font-size: 9px;
+  color: var(--text-2);
+  letter-spacing: 0.05em;
+}
+.cat-btn.active{
+  background: var(--neon-1);
+  border-color: var(--neon-1);
+  box-shadow: var(--glow-neon-1);
+}
+.cat-btn.active .nm{ color: var(--bg-0); font-weight: 700; }
+
+.numpad{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.numpad-key{
+  padding: 16px;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--text-0);
+  cursor: pointer;
+  transition: all 0.1s;
+}
+.numpad-key:active{
+  background: var(--bg-3);
+  transform: scale(0.96);
+}
+.numpad-key.danger{ color: var(--neon-2); }
+
+.submit-btn{
+  width: 100%;
+  padding: 16px;
+  margin-top: 16px;
+  background: var(--neon-1);
+  color: var(--bg-0);
+  border: none;
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  box-shadow: var(--glow-neon-1);
+  transition: all 0.15s;
+}
+.submit-btn:active{ transform: scale(0.98); }
+.submit-btn:disabled{
+  background: var(--bg-3);
+  color: var(--text-3);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ==========================================================
+   明細頁
+   ========================================================== */
+.filter-row{
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.filter-row::-webkit-scrollbar{ display: none; }
+.chip{
+  padding: 7px 14px;
+  border-radius: 100px;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+.chip.active{
+  background: var(--neon-1);
+  color: var(--bg-0);
+  border-color: var(--neon-1);
+  font-weight: 600;
+}
+
+/* ==========================================================
+   預算頁
+   ========================================================== */
+.rule-503020{
+  background: linear-gradient(135deg, rgba(255,46,126,0.08), rgba(0,212,255,0.08));
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+.rule-title{
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.rule-title .num{
+  font-family: var(--font-display);
+  font-size: 32px;
+  background: var(--grad-hero);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.rule-title .desc{
+  font-size: 11px;
+  color: var(--text-2);
+  letter-spacing: 0.1em;
+}
+.rule-bar{
+  display: flex;
+  height: 24px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.rule-seg-need{ background: var(--neon-1); }
+.rule-seg-want{ background: var(--neon-2); }
+.rule-seg-save{ background: var(--neon-3); }
+.rule-legend{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  font-size: 11px;
+}
+.rule-leg-item .pct{
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+.rule-leg-item .lbl{
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-2);
+  letter-spacing: 0.15em;
+}
+
+.budget-card{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 8px;
+}
+.budget-card .ico{
+  width: 36px;
+  height: 36px;
+  background: var(--bg-3);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.budget-info{ flex: 1; min-width: 0; }
+.budget-info .name{ font-size: 13px; font-weight: 600; }
+.budget-meta{
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-2);
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+}
+.budget-bar{
+  height: 4px;
+  background: var(--bg-3);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.budget-bar-fill{
+  height: 100%;
+  background: var(--neon-1);
+  transition: width 0.4s;
+}
+.budget-bar-fill.warn{ background: var(--gold); }
+.budget-bar-fill.over{ background: var(--neon-2); }
+.budget-pct{
+  font-family: var(--font-display);
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.add-btn{
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 14px;
+  color: var(--text-1);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.05em;
+}
+.add-btn:hover{
+  border-color: var(--neon-1);
+  color: var(--neon-1);
+}
+
+/* ==========================================================
+   工具頁（複利、72法則、徽章、CSV）
+   ========================================================== */
+.tool-card{
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.tool-header{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.tool-emoji{ font-size: 28px; }
+.tool-name{
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.05em;
+}
+.tool-tagline{
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-2);
+  letter-spacing: 0.2em;
+  margin-top: 2px;
+}
+
+.compound-result{
+  margin-top: 14px;
+  padding: 14px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 12px;
+  text-align: center;
+}
+.compound-result .label{
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--text-2);
+  margin-bottom: 4px;
+}
+.compound-result .amount{
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: var(--neon-1);
+  text-shadow: var(--glow-neon-1);
+}
+
+/* 徽章牆 */
+.badge-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.badge-cell{
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.badge-cell.locked{
+  filter: grayscale(1) brightness(0.3);
+}
+.badge-cell.locked::after{
+  content:'🔒';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  filter: none;
+}
+.badge-cell.unlocked{
+  border-color: var(--neon-1);
+  box-shadow: var(--glow-neon-1);
+}
+.badge-cell .name{
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.85));
+  padding: 14px 6px 4px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: var(--text-0);
+  text-align: center;
+  text-shadow: 0 1px 2px black;
+}
+
+.danger-zone{
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid rgba(255,64,64,0.3);
+  border-radius: 14px;
+  background: rgba(255,64,64,0.04);
+}
+.danger-zone h3{
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--danger);
+  letter-spacing: 0.2em;
+  margin-bottom: 10px;
+}
+.danger-btn{
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  border-radius: 10px;
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================
+   底部導航
+   ========================================================== */
+nav.tabbar{
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(6,6,10,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  max-width: 480px;
+  margin: 0 auto;
+  z-index: 50;
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+}
+.tab{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  background: transparent;
+  border: none;
+  color: var(--text-3);
+  cursor: pointer;
+  font-size: 18px;
+  transition: color 0.15s;
+}
+.tab .lbl{
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+.tab.active{ color: var(--neon-1); }
+.tab.active .lbl{ text-shadow: var(--glow-neon-1); }
+
+/* 浮動新增按鈕 */
+.fab{
+  position: fixed;
+  bottom: 78px;
+  right: 16px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--neon-1);
+  color: var(--bg-0);
+  border: none;
+  box-shadow: var(--glow-neon-1), 0 4px 16px rgba(0,0,0,0.5);
+  cursor: pointer;
+  font-size: 28px;
+  display: grid;
+  place-items: center;
+  z-index: 51;
+  transition: all 0.2s;
+}
+.fab:active{ transform: scale(0.92); }
+
+/* ==========================================================
+   Toast / Modal
+   ========================================================== */
+.toast{
+  position: fixed;
+  bottom: 140px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--bg-3);
+  color: var(--text-0);
+  padding: 12px 20px;
+  border-radius: 100px;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--line-strong);
+  z-index: 200;
+  opacity: 0;
+  transition: all 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.toast.show{ opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success{ border-color: var(--neon-1); color: var(--neon-1); box-shadow: var(--glow-neon-1); }
+.toast.error{ border-color: var(--danger); color: var(--danger); }
+
+.modal-mask{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  z-index: 90;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-mask.show{ display: flex; }
+.modal-sheet{
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-1);
+  border-top: 1px solid var(--neon-1);
+  border-radius: 24px 24px 0 0;
+  padding: 24px 20px max(24px, env(safe-area-inset-bottom));
+  animation: slideUp 0.3s;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+@keyframes slideUp{
+  from{ transform: translateY(100%); }
+  to{ transform: translateY(0); }
+}
+
+/* ==========================================================
+   等級徽章 動畫
+   ========================================================== */
+.level-up-burst{
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+.level-up-burst.show{ display: flex; pointer-events: auto; }
+.burst-card{
+  text-align: center;
+  animation: burstIn 0.5s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes burstIn{
+  from{ transform: scale(0.5); opacity: 0; }
+  to{ transform: scale(1); opacity: 1; }
+}
+.burst-card .top{
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  color: var(--neon-1);
+}
+.burst-card .lvl{
+  font-family: var(--font-display);
+  font-size: 96px;
+  background: var(--grad-hero);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1;
+  margin: 12px 0;
+}
+.burst-card .name{
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* ========================================================== */
+/* 響應式微調 */
+@media (min-width: 481px){
+  body{ padding: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     登入畫面
+============================================================ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-bg-photo" id="loginBgPhoto"></div>
+  <div class="login-content">
+    <div class="login-brand">
+      <div class="badge">// TEEN EDITION</div>
+      <h1>FINANCE<br>QUEST</h1>
+      <div class="subtitle">財 富 冒 險 者</div>
+    </div>
+    <div class="login-prompt" id="loginPrompt">輸入 4 位數 PIN 進入</div>
+    <div class="pin-display">
+      <div class="pin-dot" data-i="0"></div>
+      <div class="pin-dot" data-i="1"></div>
+      <div class="pin-dot" data-i="2"></div>
+      <div class="pin-dot" data-i="3"></div>
+    </div>
+    <div class="pin-pad">
+      <button class="pin-key" data-key="1">1</button>
+      <button class="pin-key" data-key="2">2</button>
+      <button class="pin-key" data-key="3">3</button>
+      <button class="pin-key" data-key="4">4</button>
+      <button class="pin-key" data-key="5">5</button>
+      <button class="pin-key" data-key="6">6</button>
+      <button class="pin-key" data-key="7">7</button>
+      <button class="pin-key" data-key="8">8</button>
+      <button class="pin-key" data-key="9">9</button>
+      <button class="pin-key action" data-key="clear">CLR</button>
+      <button class="pin-key" data-key="0">0</button>
+      <button class="pin-key action" data-key="del">⌫</button>
+    </div>
+    <div class="login-hint">FIRST TIME · DEFAULT PIN <b>2580</b></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     主介面
+============================================================ -->
+<div id="app" style="display:none;">
+
+  <header>
+    <div class="header-row">
+      <div class="user-block">
+        <div class="avatar" id="hdrAvatar"></div>
+        <div class="user-info">
+          <div class="name" id="hdrName">財富獵人</div>
+          <div class="level" id="hdrLevel">LV.1 · 新手</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnExport" title="匯出 CSV">⬇</button>
+        <button class="icon-btn" id="btnLogout" title="登出">⏻</button>
+      </div>
+    </div>
+    <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+    <div class="xp-meta">
+      <span id="xpNow">0 XP</span>
+      <span id="xpNext">/ 100 XP</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============== 總覽 ============== -->
+    <section class="page active" id="pageOverview">
+
+      <div class="hero-card" id="heroCard">
+        <div class="label">// MONTHLY BALANCE</div>
+        <div class="balance positive" id="heroBalance"><span class="currency">NT$</span><span id="heroBalanceNum">0</span></div>
+        <div class="delta" id="heroDelta">本月尚未開始記錄</div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="k">INCOME ↗</div>
+            <div class="v income" id="heroIncome">$0</div>
+          </div>
+          <div class="hero-stat">
+            <div class="k">EXPENSE ↘</div>
+            <div class="v expense" id="heroExpense">$0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>支出分析</h2>
+        <span class="meta">// THIS MONTH</span>
+      </div>
+      <div class="donut-wrap" id="donutWrap">
+        <div class="donut-empty">本月還沒有任何支出記錄</div>
+      </div>
+
+      <div class="section-title">
+        <h2>每日任務</h2>
+        <span class="meta" id="questMeta">0/3</span>
+      </div>
+      <div class="quest-list" id="questList"></div>
+
+      <div class="section-title">
+        <h2>最近紀錄</h2>
+        <span class="meta">// LATEST 5</span>
+      </div>
+      <div id="recentList"></div>
+
+    </section>
+
+    <!-- ============== 記帳 ============== -->
+    <section class="page" id="pageRecord">
+
+      <div class="type-toggle">
+        <button class="type-btn expense active" data-type="expense">EXPENSE</button>
+        <button class="type-btn income" data-type="income">INCOME</button>
+      </div>
+
+      <div class="amount-display">
+        <div class="amount-label">// AMOUNT</div>
+        <div class="amount-value expense" id="amountValue"><span class="currency">$</span><span id="amountNum">0</span></div>
+      </div>
+
+      <div class="numpad">
+        <button class="numpad-key" data-num="1">1</button>
+        <button class="numpad-key" data-num="2">2</button>
+        <button class="numpad-key" data-num="3">3</button>
+        <button class="numpad-key" data-num="4">4</button>
+        <button class="numpad-key" data-num="5">5</button>
+        <button class="numpad-key" data-num="6">6</button>
+        <button class="numpad-key" data-num="7">7</button>
+        <button class="numpad-key" data-num="8">8</button>
+        <button class="numpad-key" data-num="9">9</button>
+        <button class="numpad-key" data-num="00">00</button>
+        <button class="numpad-key" data-num="0">0</button>
+        <button class="numpad-key danger" data-num="del">⌫</button>
+      </div>
+
+      <div class="field" style="margin-top:18px;">
+        <div class="field-label">// CATEGORY</div>
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">// DESCRIPTION</div>
+        <input type="text" id="recDesc" placeholder="加個備註（選填）">
+      </div>
+
+      <div class="field">
+        <div class="field-label">// DATE</div>
+        <input type="date" id="recDate">
+      </div>
+
+      <button class="submit-btn" id="recSubmit">+ 記帳</button>
+
+    </section>
+
+    <!-- ============== 明細 ============== -->
+    <section class="page" id="pageHistory">
+      <div class="section-title">
+        <h2>所有紀錄</h2>
+        <span class="meta" id="historyCount">0 筆</span>
+      </div>
+      <div class="filter-row" id="filterTypeRow">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="expense">支出</button>
+        <button class="chip" data-filter="income">收入</button>
+      </div>
+      <div class="filter-row" id="filterCatRow"></div>
+      <div id="historyList"></div>
+    </section>
+
+    <!-- ============== 預算 ============== -->
+    <section class="page" id="pageBudget">
+
+      <div class="rule-503020">
+        <div class="rule-title">
+          <span class="num">50/30/20</span>
+          <span class="desc">RULE · 經典預算法則</span>
+        </div>
+        <div class="rule-bar">
+          <div class="rule-seg-need" style="width:50%;"></div>
+          <div class="rule-seg-want" style="width:30%;"></div>
+          <div class="rule-seg-save" style="width:20%;"></div>
+        </div>
+        <div class="rule-legend">
+          <div class="rule-leg-item"><div class="pct" style="color:var(--neon-1);">50%</div><div class="lbl">// NEEDS</div></div>
+          <div class="rule-leg-item"><div class="pct" style="color:var(--neon-2);">30%</div><div class="lbl">// WANTS</div></div>
+          <div class="rule-leg-item"><div class="pct" style="color:var(--neon-3);">20%</div><div class="lbl">// SAVE</div></div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2>分類預算</h2>
+        <span class="meta" id="budgetMeta">// THIS MONTH</span>
+      </div>
+      <div id="budgetList"></div>
+      <button class="add-btn" id="btnAddBudget">+ 新增分類預算</button>
+
+    </section>
+
+    <!-- ============== 工具 ============== -->
+    <section class="page" id="pageTools">
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-emoji">📈</div>
+          <div>
+            <div class="tool-name">複利計算器</div>
+            <div class="tool-tagline">// COMPOUND INTEREST</div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">// 本金 (NT$)</div>
+          <input type="text" inputmode="numeric" id="ciP" placeholder="例：10000" value="10000">
+        </div>
+        <div class="field">
+          <div class="field-label">// 年利率 (%)</div>
+          <input type="text" inputmode="decimal" id="ciR" placeholder="例：5" value="5">
+        </div>
+        <div class="field">
+          <div class="field-label">// 年數</div>
+          <input type="text" inputmode="numeric" id="ciT" placeholder="例：10" value="10">
+        </div>
+        <button class="submit-btn" id="btnCalcCI">計算</button>
+        <div class="compound-result" id="ciResult" style="display:none;">
+          <div class="label">// FINAL VALUE</div>
+          <div class="amount" id="ciAmount">$0</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-emoji">⚡</div>
+          <div>
+            <div class="tool-name">72 法則</div>
+            <div class="tool-tagline">// DOUBLE YOUR MONEY</div>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">// 年利率 (%)</div>
+          <input type="text" inputmode="decimal" id="r72" placeholder="例：6" value="6">
+        </div>
+        <button class="submit-btn" id="btnCalc72">計算</button>
+        <div class="compound-result" id="r72Result" style="display:none;">
+          <div class="label">// 翻倍所需年數</div>
+          <div class="amount" id="r72Years">0 年</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-emoji">🏆</div>
+          <div>
+            <div class="tool-name">成就徽章</div>
+            <div class="tool-tagline">// ACHIEVEMENTS</div>
+          </div>
+        </div>
+        <div class="badge-grid" id="badgeGrid"></div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-emoji">💾</div>
+          <div>
+            <div class="tool-name">資料管理</div>
+            <div class="tool-tagline">// LOCAL STORAGE</div>
+          </div>
+        </div>
+        <button class="add-btn" id="btnExport2">⬇ 匯出 CSV 備份</button>
+        <div style="height:8px;"></div>
+        <button class="add-btn" id="btnImport">⬆ 從 CSV 還原</button>
+        <input type="file" id="fileImport" accept=".csv" style="display:none;">
+        <div class="danger-zone">
+          <h3>// DANGER ZONE</h3>
+          <button class="danger-btn" id="btnReset">清除所有資料</button>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-header">
+          <div class="tool-emoji">🔐</div>
+          <div>
+            <div class="tool-name">PIN 碼設定</div>
+            <div class="tool-tagline">// SECURITY</div>
+          </div>
+        </div>
+        <button class="add-btn" id="btnChangePIN">更改 PIN</button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <button class="fab" id="fab" title="快速記帳">+</button>
+
+  <nav class="tabbar">
+    <button class="tab active" data-tab="overview"><span>📊</span><span class="lbl">HOME</span></button>
+    <button class="tab" data-tab="record"><span>✍</span><span class="lbl">LOG</span></button>
+    <button class="tab" data-tab="history"><span>📜</span><span class="lbl">LIST</span></button>
+    <button class="tab" data-tab="budget"><span>🎯</span><span class="lbl">BUDGET</span></button>
+    <button class="tab" data-tab="tools"><span>⚙</span><span class="lbl">TOOLS</span></button>
+  </nav>
+
+</div>
+
+<!-- ============================================================
+     全域元件
+============================================================ -->
+<div class="toast" id="toast"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal-sheet" id="modalSheet"></div>
+</div>
+
+<div class="level-up-burst" id="levelBurst">
+  <div class="burst-card">
+    <div class="top">// LEVEL UP</div>
+    <div class="lvl" id="burstLvl">2</div>
+    <div class="name" id="burstName">投資見習生</div>
+  </div>
+</div>
+
+<script>
+/* ==========================================================
+   FINANCE QUEST · TEEN EDITION
+   純前端 · LocalStorage · 無後端依賴
+   ========================================================== */
+
+/* ============== 常數設定 ============== */
+const CONFIG = {
+  APP_KEY: 'fq_teen_v1',
+  DEFAULT_PIN: '2580',
+  // 11 張個人照（之後上傳 Cloudinary 後填入網址；目前用佔位圖）
+  // 上傳順序對應 PHOTOS[0]~PHOTOS[10]
+  PHOTOS: [
+    'https://placehold.co/600x800/ff2e7e/ffffff?text=Photo+01',
+    'https://placehold.co/600x800/c9ff3a/0a0a0f?text=Photo+02',
+    'https://placehold.co/600x800/00d4ff/ffffff?text=Photo+03',
+    'https://placehold.co/600x800/f5c542/0a0a0f?text=Photo+04',
+    'https://placehold.co/600x800/14141f/c9ff3a?text=Photo+05',
+    'https://placehold.co/600x800/1c1c2b/ff2e7e?text=Photo+06',
+    'https://placehold.co/600x800/0d0d14/00d4ff?text=Photo+07',
+    'https://placehold.co/600x800/ff2e7e/0a0a0f?text=Photo+08',
+    'https://placehold.co/600x800/c9ff3a/14141f?text=Photo+09',
+    'https://placehold.co/600x800/00d4ff/0a0a0f?text=Photo+10',
+    'https://placehold.co/600x800/f5c542/14141f?text=Photo+11',
+  ],
+};
+
+const CATEGORIES = [
+  { id:'food',     name:'飲食',   ico:'🍱', type:'expense' },
+  { id:'drink',    name:'飲料',   ico:'🧋', type:'expense' },
+  { id:'transport',name:'交通',   ico:'🚌', type:'expense' },
+  { id:'study',    name:'學習',   ico:'📚', type:'expense' },
+  { id:'game',     name:'遊戲',   ico:'🎮', type:'expense' },
+  { id:'fashion',  name:'服飾',   ico:'👕', type:'expense' },
+  { id:'tech',     name:'3C',    ico:'📱', type:'expense' },
+  { id:'travel',   name:'旅遊',   ico:'✈️', type:'expense' },
+  { id:'social',   name:'社交',   ico:'🎁', type:'expense' },
+  { id:'fitness',  name:'運動',   ico:'💪', type:'expense' },
+  { id:'health',   name:'醫療',   ico:'💊', type:'expense' },
+  { id:'movie',    name:'電影',   ico:'🎬', type:'expense' },
+  { id:'savings',  name:'存錢',   ico:'🏦', type:'expense' },
+  { id:'invest',   name:'投資',   ico:'📈', type:'expense' },
+  { id:'other_e',  name:'其他',   ico:'💸', type:'expense' },
+  { id:'allowance',name:'零用金', ico:'💴', type:'income' },
+  { id:'redenv',   name:'紅包',   ico:'🧧', type:'income' },
+  { id:'parttime', name:'打工',   ico:'💼', type:'income' },
+  { id:'reward',   name:'獎金',   ico:'🏆', type:'income' },
+  { id:'other_i',  name:'其他',   ico:'💰', type:'income' },
+];
+
+const COLORS = ['#c9ff3a','#ff2e7e','#00d4ff','#f5c542','#a78bfa','#fb923c','#34d399','#f472b6','#60a5fa','#fbbf24','#94a3b8'];
+
+// 等級系統
+const LEVELS = [
+  { lvl:1, xp:0,    name:'新手',         minSavings:0 },
+  { lvl:2, xp:100,  name:'記帳達人',     minSavings:0 },
+  { lvl:3, xp:300,  name:'存錢小將',     minSavings:1000 },
+  { lvl:4, xp:600,  name:'投資見習生',   minSavings:5000 },
+  { lvl:5, xp:1000, name:'財富獵人',     minSavings:10000 },
+  { lvl:6, xp:1500, name:'理財高手',     minSavings:30000 },
+  { lvl:7, xp:2500, name:'自由達人',     minSavings:100000 },
+];
+
+// 11 張照片成就徽章（解鎖條件）
+const BADGES = [
+  { id:'b01', photo:0,  name:'首次記帳',    cond:s => s.totalRecords >= 1 },
+  { id:'b02', photo:1,  name:'記帳 7 天',   cond:s => s.uniqueDays >= 7 },
+  { id:'b03', photo:2,  name:'記帳 30 天',  cond:s => s.uniqueDays >= 30 },
+  { id:'b04', photo:3,  name:'存款破千',    cond:s => s.netSavings >= 1000 },
+  { id:'b05', photo:4,  name:'存款破萬',    cond:s => s.netSavings >= 10000 },
+  { id:'b06', photo:5,  name:'存款 30K',   cond:s => s.netSavings >= 30000 },
+  { id:'b07', photo:6,  name:'設定預算',    cond:s => s.budgetCount >= 1 },
+  { id:'b08', photo:7,  name:'守住預算',    cond:s => s.budgetKept >= 1 },
+  { id:'b09', photo:8,  name:'記滿 50 筆', cond:s => s.totalRecords >= 50 },
+  { id:'b10', photo:9,  name:'記滿 100 筆',cond:s => s.totalRecords >= 100 },
+  { id:'b11', photo:10, name:'理財神級',   cond:s => s.netSavings >= 100000 },
+];
+
+// 每日任務
+const DAILY_QUESTS = [
+  { id:'q1', icon:'📝', title:'今天記一筆',     desc:'隨手記錄任何一筆收支',    xp:10 },
+  { id:'q2', icon:'💡', title:'查看本月支出',   desc:'打開總覽看一眼',         xp:5 },
+  { id:'q3', icon:'🎯', title:'比昨天少花一點', desc:'今日支出 < 昨日支出',     xp:15 },
+];
+
+/* ============== Storage ============== */
+const Store = {
+  load(){
+    try{
+      const raw = localStorage.getItem(CONFIG.APP_KEY);
+      if(!raw) return this.defaults();
+      const data = JSON.parse(raw);
+      return Object.assign(this.defaults(), data);
+    }catch(e){
+      console.error('Load error', e);
+      return this.defaults();
+    }
+  },
+  save(state){
+    try{
+      localStorage.setItem(CONFIG.APP_KEY, JSON.stringify(state));
+    }catch(e){
+      console.error('Save error', e);
+      Toast.show('儲存失敗', 'error');
+    }
+  },
+  defaults(){
+    return {
+      pin: CONFIG.DEFAULT_PIN,
+      records: [],
+      budgets: [],
+      xp: 0,
+      questsDone: {},  // { '2026-05-10': ['q1','q2'] }
+      photoChoice: { avatar:1, hero:0 },
+    };
+  },
+  reset(){
+    localStorage.removeItem(CONFIG.APP_KEY);
+  }
+};
+
+/* ============== State ============== */
+let state = Store.load();
+let recordDraft = {
+  type: 'expense',
+  amount: 0,
+  category: null,
+  desc: '',
+  date: new Date().toISOString().slice(0,10),
+};
+let filterType = 'all';
+let filterCat = 'all';
+
+/* ============== 工具 ============== */
+const $ = sel => document.querySelector(sel);
+const $$ = sel => document.querySelectorAll(sel);
+
+const fmt = n => {
+  const num = Number(n) || 0;
+  return num.toLocaleString('zh-TW', { maximumFractionDigits: 0 });
+};
+const todayStr = () => new Date().toISOString().slice(0,10);
+const monthStr = (d) => (d || todayStr()).slice(0,7);
+
+const findCat = id => CATEGORIES.find(c => c.id === id);
+
+const Toast = {
+  el: null,
+  init(){ this.el = $('#toast'); },
+  show(msg, type=''){
+    this.el.className = 'toast' + (type?' '+type:'') + ' show';
+    this.el.textContent = msg;
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.el.classList.remove('show'), 1800);
+  }
+};
+
+/* ==========================================================
+   登入流程
+   ========================================================== */
+const Login = {
+  pin: '',
+  init(){
+    // 設定登入背景
+    $('#loginBgPhoto').style.backgroundImage = `url(${CONFIG.PHOTOS[0]})`;
+
+    $$('.pin-key').forEach(k => {
+      k.addEventListener('click', () => this.handleKey(k.dataset.key));
+    });
+  },
+  handleKey(k){
+    if(k === 'clear'){ this.pin = ''; }
+    else if(k === 'del'){ this.pin = this.pin.slice(0,-1); }
+    else if(this.pin.length < 4){ this.pin += k; }
+    this.render();
+    if(this.pin.length === 4){
+      setTimeout(() => this.verify(), 150);
+    }
+  },
+  render(){
+    $$('.pin-dot').forEach((d,i) => {
+      d.classList.toggle('filled', i < this.pin.length);
+      d.classList.remove('error');
+    });
+  },
+  verify(){
+    if(this.pin === state.pin){
+      $('#loginScreen').classList.add('hidden');
+      $('#app').style.display = 'block';
+      App.start();
+    }else{
+      $$('.pin-dot').forEach(d => d.classList.add('error'));
+      $('#loginPrompt').textContent = 'PIN 錯誤 重新輸入';
+      $('#loginPrompt').style.color = 'var(--danger)';
+      setTimeout(() => {
+        this.pin = '';
+        this.render();
+        $('#loginPrompt').textContent = '輸入 4 位數 PIN 進入';
+        $('#loginPrompt').style.color = '';
+      }, 600);
+    }
+  }
+};
+
+/* ==========================================================
+   主應用
+   ========================================================== */
+const App = {
+  start(){
+    this.bindEvents();
+    this.renderAll();
+  },
+
+  bindEvents(){
+    // 底部頁籤
+    $$('.tab').forEach(t => {
+      t.addEventListener('click', () => this.switchTab(t.dataset.tab));
+    });
+    // FAB
+    $('#fab').addEventListener('click', () => this.switchTab('record'));
+    // 登出
+    $('#btnLogout').addEventListener('click', () => location.reload());
+    // 匯出（兩個按鈕）
+    $('#btnExport').addEventListener('click', () => this.exportCSV());
+    $('#btnExport2').addEventListener('click', () => this.exportCSV());
+    // 匯入
+    $('#btnImport').addEventListener('click', () => $('#fileImport').click());
+    $('#fileImport').addEventListener('change', e => this.importCSV(e));
+    // 重置
+    $('#btnReset').addEventListener('click', () => this.confirmReset());
+    // 改 PIN
+    $('#btnChangePIN').addEventListener('click', () => this.changePINFlow());
+
+    // 記帳頁
+    $$('.type-btn').forEach(b => {
+      b.addEventListener('click', () => this.switchRecordType(b.dataset.type));
+    });
+    $$('.numpad-key').forEach(k => {
+      k.addEventListener('click', () => this.numpadInput(k.dataset.num));
+    });
+    $('#recDate').value = recordDraft.date;
+    $('#recDate').addEventListener('change', e => recordDraft.date = e.target.value);
+    $('#recDesc').addEventListener('input', e => recordDraft.desc = e.target.value);
+    $('#recSubmit').addEventListener('click', () => this.submitRecord());
+
+    // 篩選
+    $$('#filterTypeRow .chip').forEach(c => {
+      c.addEventListener('click', () => {
+        $$('#filterTypeRow .chip').forEach(x => x.classList.remove('active'));
+        c.classList.add('active');
+        filterType = c.dataset.filter;
+        this.renderHistory();
+      });
+    });
+
+    // 預算
+    $('#btnAddBudget').addEventListener('click', () => this.addBudgetFlow());
+
+    // 工具
+    $('#btnCalcCI').addEventListener('click', () => this.calcCompound());
+    $('#btnCalc72').addEventListener('click', () => this.calc72());
+  },
+
+  switchTab(tab){
+    $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+    $$('.page').forEach(p => p.classList.remove('active'));
+    const map = {
+      overview: 'pageOverview',
+      record:   'pageRecord',
+      history:  'pageHistory',
+      budget:   'pageBudget',
+      tools:    'pageTools',
+    };
+    $('#' + map[tab]).classList.add('active');
+    if(tab === 'history') this.renderHistory();
+    if(tab === 'budget')  this.renderBudget();
+    if(tab === 'tools')   this.renderBadges();
+    if(tab === 'record')  this.renderRecordPage();
+  },
+
+  /* ---------- 渲染 ---------- */
+  renderAll(){
+    this.renderHeader();
+    this.renderOverview();
+    this.renderRecordPage();
+  },
+
+  renderHeader(){
+    const photoIdx = state.photoChoice.avatar || 1;
+    $('#hdrAvatar').style.backgroundImage = `url(${CONFIG.PHOTOS[photoIdx]})`;
+
+    const stats = this.computeStats();
+    const lv = this.getLevel(state.xp, stats.netSavings);
+    const next = LEVELS.find(L => L.xp > state.xp) || LEVELS[LEVELS.length-1];
+
+    $('#hdrName').textContent = lv.name;
+    $('#hdrLevel').textContent = `LV.${lv.lvl} · ${lv.name.toUpperCase()}`;
+
+    const nextXP = next.xp;
+    const prevXP = lv.xp;
+    const pct = nextXP > prevXP
+      ? ((state.xp - prevXP) / (nextXP - prevXP) * 100)
+      : 100;
+    $('#xpFill').style.width = Math.max(0, Math.min(100, pct)) + '%';
+    $('#xpNow').textContent  = `${state.xp} XP`;
+    $('#xpNext').textContent = next.xp > state.xp ? `/ ${next.xp} XP · 下一級 ${next.name}` : '· MAX';
+  },
+
+  renderOverview(){
+    const m = monthStr();
+    const mRecords = state.records.filter(r => r.date.startsWith(m));
+    const income = mRecords.filter(r => r.type === 'income').reduce((s,r) => s + r.amount, 0);
+    const expense = mRecords.filter(r => r.type === 'expense').reduce((s,r) => s + r.amount, 0);
+    const balance = income - expense;
+
+    // Hero 卡
+    $('#heroBalanceNum').textContent = fmt(balance);
+    $('#heroBalance').classList.toggle('positive', balance >= 0);
+    $('#heroBalance').classList.toggle('negative', balance < 0);
+    $('#heroIncome').textContent = '$' + fmt(income);
+    $('#heroExpense').textContent = '$' + fmt(expense);
+
+    // Hero 背景照片（隨機顯示一張本人照片）
+    const heroIdx = state.photoChoice.hero || 0;
+    $('#heroCard').style.setProperty('--photo', `url(${CONFIG.PHOTOS[heroIdx]})`);
+    $('#heroCard').querySelector('::before');
+    // 直接 inline 背景
+    let beforeStyle = document.getElementById('heroBeforeStyle');
+    if(!beforeStyle){
+      beforeStyle = document.createElement('style');
+      beforeStyle.id = 'heroBeforeStyle';
+      document.head.appendChild(beforeStyle);
+    }
+    beforeStyle.textContent = `.hero-card::before{ background-image: url(${CONFIG.PHOTOS[heroIdx]}); }`;
+
+    if(mRecords.length === 0){
+      $('#heroDelta').textContent = '本月尚未開始記錄';
+    }else{
+      const rate = income > 0 ? (expense / income * 100).toFixed(0) : '—';
+      $('#heroDelta').textContent = `本月 ${mRecords.length} 筆 · 支出率 ${rate}%`;
+    }
+
+    // 圓環圖
+    this.renderDonut(mRecords);
+
+    // 每日任務
+    this.renderQuests();
+
+    // 最近 5 筆
+    this.renderRecent();
+  },
+
+  renderDonut(mRecords){
+    const wrap = $('#donutWrap');
+    const expenses = mRecords.filter(r => r.type === 'expense');
+    if(expenses.length === 0){
+      wrap.innerHTML = '<div class="donut-empty">本月還沒有任何支出記錄</div>';
+      return;
+    }
+
+    // 依分類加總
+    const byCat = {};
+    expenses.forEach(r => {
+      byCat[r.category] = (byCat[r.category] || 0) + r.amount;
+    });
+    const sorted = Object.entries(byCat).sort((a,b) => b[1] - a[1]);
+    const total = sorted.reduce((s,[,v]) => s + v, 0);
+
+    // SVG donut
+    const R = 50, C = 2 * Math.PI * R;
+    let offset = 0;
+    let segs = '';
+    sorted.forEach(([catId, val], i) => {
+      const len = (val / total) * C;
+      segs += `<circle cx="55" cy="55" r="${R}" fill="none" stroke="${COLORS[i % COLORS.length]}" stroke-width="14" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-offset}"/>`;
+      offset += len;
+    });
+
+    let legend = '';
+    sorted.slice(0, 5).forEach(([catId, val], i) => {
+      const cat = findCat(catId);
+      const pct = (val / total * 100).toFixed(0);
+      legend += `<div class="legend-item">
+        <div class="legend-dot" style="background:${COLORS[i % COLORS.length]};"></div>
+        <div class="legend-name">${cat ? cat.ico + ' ' + cat.name : catId}</div>
+        <div class="legend-value">${pct}% · $${fmt(val)}</div>
+      </div>`;
+    });
+
+    wrap.innerHTML = `
+      <div class="donut">
+        <svg width="110" height="110" viewBox="0 0 110 110">${segs}</svg>
+        <div class="donut-center">
+          <div class="top">// TOTAL</div>
+          <div class="mid">$${fmt(total)}</div>
+        </div>
+      </div>
+      <div class="donut-legend">${legend}</div>
+    `;
+  },
+
+  renderQuests(){
+    const today = todayStr();
+    const done = state.questsDone[today] || [];
+    const list = $('#questList');
+
+    // 計算「比昨天少花一點」
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yStr = yesterday.toISOString().slice(0,10);
+    const todayExp = state.records.filter(r => r.type === 'expense' && r.date === today).reduce((s,r) => s + r.amount, 0);
+    const yExp = state.records.filter(r => r.type === 'expense' && r.date === yStr).reduce((s,r) => s + r.amount, 0);
+    const todayHasRecord = state.records.some(r => r.date === today);
+
+    // 自動判定任務
+    const autoDone = {
+      q1: todayHasRecord,
+      q2: done.includes('q2'),  // 進入總覽就會被觸發
+      q3: yExp > 0 && todayHasRecord && todayExp < yExp,
+    };
+
+    let html = '';
+    let doneCount = 0;
+    DAILY_QUESTS.forEach(q => {
+      const isDone = done.includes(q.id) || autoDone[q.id];
+      if(isDone) doneCount++;
+      html += `<div class="quest-card ${isDone ? 'done' : ''}">
+        <div class="quest-icon">${q.icon}</div>
+        <div class="quest-body">
+          <div class="quest-title">${q.title}</div>
+          <div class="quest-desc">${q.desc}</div>
+        </div>
+        <div class="quest-xp">+${q.xp} XP</div>
+      </div>`;
+    });
+    list.innerHTML = html;
+    $('#questMeta').textContent = `${doneCount}/${DAILY_QUESTS.length}`;
+
+    // 自動領取「查看總覽」XP
+    if(!done.includes('q2')){
+      this.completeQuest('q2', 5);
+    }
+    // 自動判定 q1, q3
+    if(autoDone.q1 && !done.includes('q1')) this.completeQuest('q1', 10);
+    if(autoDone.q3 && !done.includes('q3')) this.completeQuest('q3', 15);
+  },
+
+  completeQuest(qid, xp){
+    const today = todayStr();
+    if(!state.questsDone[today]) state.questsDone[today] = [];
+    if(state.questsDone[today].includes(qid)) return;
+    const oldLvl = this.getLevel(state.xp).lvl;
+    state.questsDone[today].push(qid);
+    state.xp += xp;
+    Store.save(state);
+    const newLvl = this.getLevel(state.xp).lvl;
+    if(newLvl > oldLvl) this.showLevelUp(newLvl);
+    this.renderHeader();
+  },
+
+  renderRecent(){
+    const list = state.records.slice().sort((a,b) => b.id - a.id).slice(0, 5);
+    const el = $('#recentList');
+    if(list.length === 0){
+      el.innerHTML = '<div class="empty-state">// NO RECORDS YET<br>開始你的第一筆記帳吧</div>';
+      return;
+    }
+    el.innerHTML = '<div class="record-list">' + list.map(r => this.recordRowHTML(r)).join('') + '</div>';
+  },
+
+  recordRowHTML(r){
+    const cat = findCat(r.category) || { ico:'❓', name:r.category };
+    const sign = r.type === 'income' ? '+' : '−';
+    const cls  = r.type === 'income' ? 'income' : 'expense';
+    return `<div class="record-row">
+      <div class="cat-icon">${cat.ico}</div>
+      <div class="record-info">
+        <div class="desc">${this.escape(r.desc) || cat.name}</div>
+        <div class="meta">${r.date} · ${cat.name}</div>
+      </div>
+      <div class="record-amount ${cls}">${sign}$${fmt(r.amount)}</div>
+    </div>`;
+  },
+
+  escape(s){
+    return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  },
+
+  /* ---------- 記帳頁 ---------- */
+  renderRecordPage(){
+    this.renderCatGrid();
+    this.updateRecordDisplay();
+  },
+
+  renderCatGrid(){
+    const cats = CATEGORIES.filter(c => c.type === recordDraft.type);
+    $('#catGrid').innerHTML = cats.map(c => `
+      <button class="cat-btn ${recordDraft.category === c.id ? 'active' : ''}" data-cat="${c.id}">
+        <div class="ico">${c.ico}</div>
+        <div class="nm">${c.name}</div>
+      </button>
+    `).join('');
+    $$('#catGrid .cat-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        recordDraft.category = b.dataset.cat;
+        this.renderCatGrid();
+      });
+    });
+  },
+
+  switchRecordType(type){
+    recordDraft.type = type;
+    recordDraft.category = null;
+    $$('.type-btn').forEach(b => b.classList.toggle('active', b.dataset.type === type));
+    $('#amountValue').classList.toggle('expense', type === 'expense');
+    $('#amountValue').classList.toggle('income', type === 'income');
+    this.renderCatGrid();
+  },
+
+  numpadInput(num){
+    let cur = String(recordDraft.amount);
+    if(cur === '0') cur = '';
+    if(num === 'del'){
+      cur = cur.slice(0, -1) || '0';
+    }else{
+      cur += num;
+      if(cur.length > 9) cur = cur.slice(0, 9);
+    }
+    recordDraft.amount = parseInt(cur) || 0;
+    this.updateRecordDisplay();
+  },
+
+  updateRecordDisplay(){
+    $('#amountNum').textContent = fmt(recordDraft.amount);
+  },
+
+  submitRecord(){
+    if(recordDraft.amount <= 0){ Toast.show('金額必須大於 0', 'error'); return; }
+    if(!recordDraft.category){ Toast.show('請選擇分類', 'error'); return; }
+
+    const rec = {
+      id: Date.now(),
+      type: recordDraft.type,
+      amount: recordDraft.amount,
+      category: recordDraft.category,
+      desc: recordDraft.desc.trim(),
+      date: recordDraft.date,
+      createdAt: new Date().toISOString(),
+    };
+
+    const oldLvl = this.getLevel(state.xp).lvl;
+    state.records.push(rec);
+    state.xp += rec.type === 'income' ? 5 : 3;  // 記帳給 XP
+    Store.save(state);
+    const newLvl = this.getLevel(state.xp).lvl;
+
+    Toast.show(`已記錄 ${rec.type === 'income' ? '收入' : '支出'} $${fmt(rec.amount)}`, 'success');
+
+    // 重置表單
+    recordDraft.amount = 0;
+    recordDraft.category = null;
+    recordDraft.desc = '';
+    $('#recDesc').value = '';
+    this.renderRecordPage();
+    this.renderHeader();
+
+    if(newLvl > oldLvl) this.showLevelUp(newLvl);
+
+    // 跳回總覽
+    setTimeout(() => {
+      this.switchTab('overview');
+      this.renderOverview();
+    }, 600);
+  },
+
+  /* ---------- 明細頁 ---------- */
+  renderHistory(){
+    let list = state.records.slice().sort((a,b) => b.id - a.id);
+    if(filterType !== 'all') list = list.filter(r => r.type === filterType);
+    if(filterCat !== 'all')  list = list.filter(r => r.category === filterCat);
+
+    $('#historyCount').textContent = `${list.length} 筆`;
+
+    // 分類篩選器
+    const usedCats = [...new Set(state.records.map(r => r.category))];
+    let catChips = '<button class="chip ' + (filterCat === 'all' ? 'active' : '') + '" data-cat="all">全分類</button>';
+    usedCats.forEach(cid => {
+      const cat = findCat(cid);
+      if(!cat) return;
+      catChips += `<button class="chip ${filterCat === cid ? 'active' : ''}" data-cat="${cid}">${cat.ico} ${cat.name}</button>`;
+    });
+    $('#filterCatRow').innerHTML = catChips;
+    $$('#filterCatRow .chip').forEach(c => {
+      c.addEventListener('click', () => {
+        filterCat = c.dataset.cat;
+        this.renderHistory();
+      });
+    });
+
+    if(list.length === 0){
+      $('#historyList').innerHTML = '<div class="empty-state">// EMPTY<br>這裡還空蕩蕩</div>';
+      return;
+    }
+
+    // 依日期分組
+    const groups = {};
+    list.forEach(r => {
+      if(!groups[r.date]) groups[r.date] = [];
+      groups[r.date].push(r);
+    });
+
+    let html = '';
+    Object.keys(groups).sort().reverse().forEach(date => {
+      const dayRecs = groups[date];
+      const dayInc = dayRecs.filter(r => r.type === 'income').reduce((s,r) => s + r.amount, 0);
+      const dayExp = dayRecs.filter(r => r.type === 'expense').reduce((s,r) => s + r.amount, 0);
+      html += `<div style="display:flex;justify-content:space-between;align-items:baseline;margin:18px 4px 8px;">
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--text-2);letter-spacing:0.15em;">${date}</span>
+        <span style="font-family:var(--font-mono);font-size:10px;color:var(--text-2);">
+          ${dayInc > 0 ? '<span style="color:var(--neon-1);">+$' + fmt(dayInc) + '</span>' : ''}
+          ${dayInc > 0 && dayExp > 0 ? ' · ' : ''}
+          ${dayExp > 0 ? '<span style="color:var(--neon-2);">−$' + fmt(dayExp) + '</span>' : ''}
+        </span>
+      </div>`;
+      html += '<div class="record-list">';
+      dayRecs.forEach(r => {
+        const cat = findCat(r.category) || { ico:'❓', name:r.category };
+        const sign = r.type === 'income' ? '+' : '−';
+        const cls  = r.type === 'income' ? 'income' : 'expense';
+        html += `<div class="record-row" data-id="${r.id}">
+          <div class="cat-icon">${cat.ico}</div>
+          <div class="record-info">
+            <div class="desc">${this.escape(r.desc) || cat.name}</div>
+            <div class="meta">${cat.name}</div>
+          </div>
+          <div class="record-amount ${cls}">${sign}$${fmt(r.amount)}</div>
+        </div>`;
+      });
+      html += '</div>';
+    });
+    $('#historyList').innerHTML = html;
+
+    // 點擊刪除
+    $$('#historyList .record-row').forEach(row => {
+      row.addEventListener('click', () => this.confirmDeleteRecord(row.dataset.id));
+    });
+  },
+
+  confirmDeleteRecord(id){
+    if(!confirm('要刪除這筆紀錄嗎？')) return;
+    state.records = state.records.filter(r => String(r.id) !== String(id));
+    Store.save(state);
+    Toast.show('已刪除');
+    this.renderHistory();
+    this.renderHeader();
+  },
+
+  /* ---------- 預算頁 ---------- */
+  renderBudget(){
+    const m = monthStr();
+    const list = $('#budgetList');
+    if(state.budgets.length === 0){
+      list.innerHTML = '<div class="empty-state">// NO BUDGET YET<br>還沒設定任何預算</div>';
+      return;
+    }
+    list.innerHTML = state.budgets.map(b => {
+      const cat = findCat(b.category) || { ico:'❓', name:b.category };
+      const used = state.records
+        .filter(r => r.type === 'expense' && r.category === b.category && r.date.startsWith(m))
+        .reduce((s,r) => s + r.amount, 0);
+      const pct = b.limit > 0 ? Math.min(100, (used / b.limit * 100)) : 0;
+      const cls = pct >= 100 ? 'over' : (pct >= 80 ? 'warn' : '');
+      return `<div class="budget-card" data-bid="${b.id}">
+        <div class="ico">${cat.ico}</div>
+        <div class="budget-info">
+          <div class="name">${cat.name}</div>
+          <div class="budget-meta">$${fmt(used)} / $${fmt(b.limit)}</div>
+          <div class="budget-bar"><div class="budget-bar-fill ${cls}" style="width:${pct}%;"></div></div>
+        </div>
+        <div class="budget-pct">${Math.round(pct)}%</div>
+      </div>`;
+    }).join('');
+
+    // 點擊刪除
+    $$('#budgetList .budget-card').forEach(card => {
+      card.addEventListener('click', () => {
+        if(confirm('要刪除這個預算嗎？')){
+          state.budgets = state.budgets.filter(b => String(b.id) !== String(card.dataset.bid));
+          Store.save(state);
+          this.renderBudget();
+        }
+      });
+    });
+  },
+
+  addBudgetFlow(){
+    const cats = CATEGORIES.filter(c => c.type === 'expense');
+    const html = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--font-display);font-size:24px;letter-spacing:0.05em;">新增預算</div>
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-2);margin-top:4px;letter-spacing:0.2em;">// ADD BUDGET</div>
+      </div>
+      <div class="field">
+        <div class="field-label">// 分類</div>
+        <select id="bdgCat">${cats.map(c => `<option value="${c.id}">${c.ico} ${c.name}</option>`).join('')}</select>
+      </div>
+      <div class="field">
+        <div class="field-label">// 月預算 (NT$)</div>
+        <input type="text" inputmode="numeric" id="bdgLimit" placeholder="例：3000">
+      </div>
+      <button class="submit-btn" id="bdgConfirm">確定</button>
+    `;
+    Modal.open(html);
+    $('#bdgConfirm').addEventListener('click', () => {
+      const cat = $('#bdgCat').value;
+      const limit = parseInt($('#bdgLimit').value) || 0;
+      if(limit <= 0){ Toast.show('預算必須 > 0', 'error'); return; }
+      // 取代或新增
+      state.budgets = state.budgets.filter(b => b.category !== cat);
+      state.budgets.push({ id: Date.now(), category: cat, limit, month: monthStr() });
+      Store.save(state);
+      Modal.close();
+      this.renderBudget();
+      Toast.show('預算已設定', 'success');
+    });
+  },
+
+  /* ---------- 工具頁 ---------- */
+  renderBadges(){
+    const stats = this.computeStats();
+    const grid = $('#badgeGrid');
+    grid.innerHTML = BADGES.map(b => {
+      const unlocked = b.cond(stats);
+      return `<div class="badge-cell ${unlocked ? 'unlocked' : 'locked'}" style="background-image:url(${CONFIG.PHOTOS[b.photo]});">
+        <div class="name">${b.name}</div>
+      </div>`;
+    }).join('');
+  },
+
+  computeStats(){
+    const totalRecords = state.records.length;
+    const uniqueDays = new Set(state.records.map(r => r.date)).size;
+    const income = state.records.filter(r => r.type === 'income').reduce((s,r) => s + r.amount, 0);
+    const expense = state.records.filter(r => r.type === 'expense').reduce((s,r) => s + r.amount, 0);
+    const netSavings = income - expense;
+    const budgetCount = state.budgets.length;
+    // 簡化：只要有預算就算守住一個月
+    const budgetKept = state.budgets.length > 0 ? 1 : 0;
+    return { totalRecords, uniqueDays, netSavings, budgetCount, budgetKept };
+  },
+
+  getLevel(xp, savings = null){
+    if(savings === null){
+      const stats = this.computeStats();
+      savings = stats.netSavings;
+    }
+    let lvl = LEVELS[0];
+    LEVELS.forEach(L => {
+      if(xp >= L.xp && savings >= L.minSavings) lvl = L;
+    });
+    return lvl;
+  },
+
+  showLevelUp(newLvl){
+    const lv = LEVELS.find(L => L.lvl === newLvl) || LEVELS[0];
+    $('#burstLvl').textContent = newLvl;
+    $('#burstName').textContent = lv.name;
+    const burst = $('#levelBurst');
+    burst.classList.add('show');
+    setTimeout(() => burst.classList.remove('show'), 2200);
+  },
+
+  calcCompound(){
+    const P = parseFloat($('#ciP').value) || 0;
+    const r = parseFloat($('#ciR').value) / 100 || 0;
+    const t = parseFloat($('#ciT').value) || 0;
+    if(P <= 0 || t <= 0){ Toast.show('請正確輸入', 'error'); return; }
+    const A = P * Math.pow(1 + r, t);
+    $('#ciAmount').textContent = '$' + fmt(A);
+    $('#ciResult').style.display = 'block';
+  },
+
+  calc72(){
+    const r = parseFloat($('#r72').value);
+    if(!r || r <= 0){ Toast.show('請輸入年利率', 'error'); return; }
+    const years = (72 / r).toFixed(1);
+    $('#r72Years').textContent = years + ' 年';
+    $('#r72Result').style.display = 'block';
+  },
+
+  /* ---------- CSV ---------- */
+  exportCSV(){
+    if(state.records.length === 0){ Toast.show('沒有資料可匯出', 'error'); return; }
+    const headers = ['id','type','amount','category','desc','date','createdAt'];
+    const rows = [headers.join(',')];
+    state.records.forEach(r => {
+      const row = headers.map(h => {
+        const v = r[h] ?? '';
+        return `"${String(v).replace(/"/g,'""')}"`;
+      });
+      rows.push(row.join(','));
+    });
+    const csv = '\ufeff' + rows.join('\n');  // BOM for Excel
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `finance-quest-${todayStr()}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    Toast.show('已匯出 CSV', 'success');
+  },
+
+  importCSV(e){
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try{
+        const text = ev.target.result.replace(/^\ufeff/, '');
+        const lines = text.split(/\r?\n/).filter(l => l.trim());
+        const headers = this.parseCSVLine(lines[0]);
+        const records = [];
+        for(let i = 1; i < lines.length; i++){
+          const cols = this.parseCSVLine(lines[i]);
+          const r = {};
+          headers.forEach((h, idx) => r[h] = cols[idx]);
+          r.id = parseInt(r.id) || Date.now() + i;
+          r.amount = parseFloat(r.amount) || 0;
+          if(r.amount > 0 && r.type && r.date){
+            records.push(r);
+          }
+        }
+        if(records.length === 0){ Toast.show('檔案沒有可用資料', 'error'); return; }
+        if(!confirm(`即將匯入 ${records.length} 筆紀錄，會「合併」目前資料（不會刪除現有記錄）。確定？`)) return;
+        state.records = state.records.concat(records);
+        Store.save(state);
+        Toast.show(`已匯入 ${records.length} 筆`, 'success');
+        this.renderAll();
+      }catch(err){
+        console.error(err);
+        Toast.show('匯入失敗', 'error');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  },
+
+  parseCSVLine(line){
+    const result = [];
+    let cur = '', inQ = false;
+    for(let i = 0; i < line.length; i++){
+      const c = line[i];
+      if(c === '"'){
+        if(inQ && line[i+1] === '"'){ cur += '"'; i++; }
+        else inQ = !inQ;
+      }else if(c === ',' && !inQ){
+        result.push(cur); cur = '';
+      }else{
+        cur += c;
+      }
+    }
+    result.push(cur);
+    return result;
+  },
+
+  /* ---------- 重置 ---------- */
+  confirmReset(){
+    if(!confirm('⚠️ 即將清除所有資料 包含記帳紀錄、預算、PIN、XP。\n\n建議先匯出 CSV 備份。\n\n要繼續嗎？')) return;
+    if(!confirm('確定？這個動作無法復原。')) return;
+    Store.reset();
+    location.reload();
+  },
+
+  /* ---------- 改 PIN ---------- */
+  changePINFlow(){
+    const html = `
+      <div style="margin-bottom:20px;">
+        <div style="font-family:var(--font-display);font-size:24px;letter-spacing:0.05em;">更改 PIN</div>
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-2);margin-top:4px;letter-spacing:0.2em;">// CHANGE SECURITY</div>
+      </div>
+      <div class="field">
+        <div class="field-label">// 目前 PIN</div>
+        <input type="password" inputmode="numeric" maxlength="4" id="pinOld">
+      </div>
+      <div class="field">
+        <div class="field-label">// 新 PIN（4 位數）</div>
+        <input type="password" inputmode="numeric" maxlength="4" id="pinNew">
+      </div>
+      <div class="field">
+        <div class="field-label">// 再輸一次新 PIN</div>
+        <input type="password" inputmode="numeric" maxlength="4" id="pinNew2">
+      </div>
+      <button class="submit-btn" id="pinConfirm">確定</button>
+    `;
+    Modal.open(html);
+    $('#pinConfirm').addEventListener('click', () => {
+      const oldP = $('#pinOld').value;
+      const n1 = $('#pinNew').value;
+      const n2 = $('#pinNew2').value;
+      if(oldP !== state.pin){ Toast.show('目前 PIN 錯誤', 'error'); return; }
+      if(n1.length !== 4 || !/^\d{4}$/.test(n1)){ Toast.show('新 PIN 必須 4 位數字', 'error'); return; }
+      if(n1 !== n2){ Toast.show('兩次輸入不一致', 'error'); return; }
+      state.pin = n1;
+      Store.save(state);
+      Modal.close();
+      Toast.show('PIN 已更新', 'success');
+    });
+  },
+
+};
+
+/* ============== Modal ============== */
+const Modal = {
+  open(html){
+    $('#modalSheet').innerHTML = html;
+    $('#modalMask').classList.add('show');
+  },
+  close(){
+    $('#modalMask').classList.remove('show');
+  }
+};
+
+document.addEventListener('click', e => {
+  if(e.target === $('#modalMask')) Modal.close();
+});
+
+/* ============== 啟動 ============== */
+document.addEventListener('DOMContentLoaded', () => {
+  Toast.init();
+  Login.init();
+});
+</script>
+</body>
+</html>
